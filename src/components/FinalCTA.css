@@ -1,0 +1,74 @@
+/* ── FINAL CTA ───────────────────────────────────────── */
+.final-cta {
+  padding: 10rem 0;
+  text-align: center;
+  background: #fafafa;
+}
+
+.final-cta h2 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #111;
+  max-width: 1000px;
+  margin: 0 auto 4rem;
+  text-transform: uppercase;
+}
+
+.final-cta-btns {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.final-btn-primary {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 1.2rem 2.5rem;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.final-btn-primary:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+.final-btn-secondary {
+  background: transparent;
+  color: #111;
+  border: 1px solid #111;
+  padding: 1.2rem 2.5rem;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.final-btn-secondary:hover {
+  background: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .final-cta {
+    padding: 6rem 0;
+  }
+  .final-cta h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  .final-cta-btns {
+    flex-direction: column;
+    padding: 0 1rem;
+  }
+}

@@ -1,0 +1,235 @@
+/* ── Featured Projects Section ── */
+.fp-section {
+  background: #f6f6f4;
+  overflow: hidden;
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+.fp-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 56px 48px 72px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  min-height: 560px;
+}
+
+/* ── LEFT PANEL ── */
+.fp-left {
+  width: 420px;
+  min-width: 380px;
+  max-width: 460px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-right: 56px;
+  position: relative;
+  z-index: 2;
+}
+
+.fp-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 32px;
+  display: block;
+}
+
+.fp-stable-heading {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 14px;
+}
+
+.fp-heading {
+  font-size: clamp(56px, 5.5vw, 90px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #0a0a0a;
+  margin: 0 0 28px 0;
+}
+
+.fp-description {
+  font-size: 16px;
+  color: #6b6b6b;
+  max-width: 380px;
+  line-height: 1.65;
+  margin: 0 0 44px 0;
+  font-weight: 400;
+}
+
+.fp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 34px;
+  height: 56px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+}
+
+.fp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.26);
+  background: #000;
+}
+
+.fp-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.fp-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ── RIGHT PANEL ── */
+.fp-right {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+.fp-track-outer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: -400px; /* allows second card to bleed out */
+  bottom: 0;
+  overflow: visible;
+}
+
+.fp-track {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  align-items: flex-start;
+}
+
+/* ── CARDS ── */
+.fp-card {
+  flex-shrink: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: #d9d9d9;
+  cursor: pointer;
+}
+
+.fp-card-primary {
+  width: 370px;
+  height: 420px;
+  box-shadow: 0 24px 60px -8px rgba(0,0,0,0.20), 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.fp-card-secondary {
+  width: 250px;
+  height: 310px;
+  margin-top: 0;        /* same top edge as primary */
+  box-shadow: 0 12px 36px -6px rgba(0,0,0,0.13);
+  opacity: 1;
+}
+
+.fp-card:hover {
+  transform: translateY(-6px);
+}
+
+.fp-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fp-card:hover img {
+  transform: scale(1.04);
+}
+
+/* ── CONTROLS ── */
+.fp-controls {
+  position: absolute;
+  bottom: 0;         /* flush with bottom of secondary card */
+  right: 0px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.fp-ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #111;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+
+.fp-ctrl-btn:hover {
+  background: #000;
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+}
+
+.fp-ctrl-btn:active {
+  transform: scale(0.94);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .fp-inner {
+    flex-direction: column;
+    padding: 60px 28px;
+    min-height: unset;
+    gap: 52px;
+  }
+
+  .fp-left {
+    width: 100%;
+    max-width: 100%;
+    min-width: unset;
+    padding-right: 0;
+  }
+
+  .fp-right {
+    width: 100%;
+    height: 320px;
+  }
+
+  .fp-card-primary {
+    width: 260px;
+    height: 320px;
+  }
+
+  .fp-card-secondary {
+    width: 180px;
+    height: 240px;
+    margin-top: 0;
+  }
+}

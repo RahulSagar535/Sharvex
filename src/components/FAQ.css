@@ -1,0 +1,290 @@
+/* FAQ.css */
+.faq-wrapper-section {
+  --faq-bg: #080808;
+  --faq-surface: #0f0f0f;
+  --faq-surface-hover: #141414;
+  --faq-border: rgba(255,255,255,0.08);
+  --faq-border-hover: rgba(255,255,255,0.22);
+  --faq-border-open: rgba(255,255,255,0.18);
+  --faq-text-primary: #ffffff;
+  --faq-text-secondary: #a0a0a0;
+  --faq-text-muted: rgba(255,255,255,0.35);
+  --faq-dot-active: #ffffff;
+  --faq-dot-idle: rgba(255,255,255,0.18);
+  --faq-answer-text: rgba(255,255,255,0.48);
+  --faq-divider: rgba(255,255,255,0.06);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  font-family: 'Satoshi', sans-serif;
+  color: var(--faq-text-primary);
+  background: var(--faq-bg);
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .faq-wrapper-section {
+    padding: 60px 16px;
+  }
+}
+
+.faq-wrapper-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.faq-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+}
+
+/* ── HEADING ── */
+.faq-heading {
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
+}
+
+.faq-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.faq-eyebrow-line {
+  width: 32px;
+  height: 0.5px;
+  background: var(--faq-text-muted);
+}
+
+.faq-eyebrow-text {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faq-text-muted);
+}
+
+.faq-title {
+  font-family: 'Satoshi', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.faq-title em {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255,255,255,0.38);
+  letter-spacing: -0.02em;
+}
+
+.faq-subtitle {
+  font-size: 15px;
+  color: var(--faq-text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+/* ── FAQ LIST ── */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: var(--faq-surface);
+  border: 0.5px solid var(--faq-border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s cubic-bezier(0.22,1,0.36,1);
+
+  opacity: 0;
+  transform: translateY(18px);
+  position: relative;
+}
+
+.faq-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22,1,0.36,1),
+    transform 0.55s cubic-bezier(0.22,1,0.36,1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: var(--faq-border-hover);
+  background: var(--faq-surface-hover);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 8px 32px rgba(0,0,0,0.5);
+  transform: translateY(-1px);
+}
+
+.faq-item.open {
+  border-color: var(--faq-border-open);
+  background: #131313;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 12px 40px rgba(0,0,0,0.6);
+  transform: translateY(-1px);
+}
+
+/* header row */
+.faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  user-select: none;
+}
+
+.faq-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* dot */
+.faq-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faq-dot-idle);
+  flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.faq-item.open .faq-dot,
+.faq-item:hover .faq-dot {
+  background: var(--faq-dot-active);
+  box-shadow: 0 0 8px 2px rgba(255,255,255,0.25);
+  transform: scale(1.2);
+}
+
+.faq-question {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  transition: color 0.25s;
+}
+
+.faq-item:hover .faq-question,
+.faq-item.open .faq-question {
+  color: #ffffff;
+}
+
+/* arrow */
+.faq-arrow {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  transition: border-color 0.3s, background 0.3s, transform 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+
+.faq-arrow svg {
+  width: 10px;
+  height: 10px;
+  stroke: rgba(255,255,255,0.45);
+  transition: stroke 0.25s;
+}
+
+.faq-item:hover .faq-arrow {
+  border-color: rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.05);
+}
+
+.faq-item:hover .faq-arrow svg { stroke: rgba(255,255,255,0.8); }
+
+.faq-item.open .faq-arrow {
+  transform: rotate(180deg);
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.06);
+}
+
+.faq-item.open .faq-arrow svg { stroke: #ffffff; }
+
+/* answer */
+.faq-answer-wrap {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+
+.faq-item.open .faq-answer-wrap {
+  max-height: 300px;
+}
+
+.faq-answer {
+  border-top: 0.5px solid var(--faq-divider);
+  padding: 16px 22px 20px 44px;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 14px;
+  color: var(--faq-answer-text);
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  transform: translateY(6px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.05s, opacity 0.35s ease 0.05s;
+}
+
+.faq-item.open .faq-answer {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* hover shimmer on border */
+.faq-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.faq-item:hover::after { opacity: 1; }

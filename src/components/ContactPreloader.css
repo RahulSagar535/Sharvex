@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Unbounded:wght@700;900&display=swap');
+
+#contact-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* ── CURTAINS ─────────────────────────────────────────── */
+.curtain-left {
+  position: absolute;
+  top: 0; left: 0;
+  width: 50%; height: 100%;
+  background: #0a0a0a;
+  z-index: 5;
+  transform: translateX(0);
+  will-change: transform;
+}
+.curtain-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+  pointer-events: none;
+}
+.curtain-left::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12) 50%, transparent);
+}
+
+.curtain-right {
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: #0a0a0a;
+  z-index: 5;
+  transform: translateX(0);
+  will-change: transform;
+}
+.curtain-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, rgba(255,255,255,0.05) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+  pointer-events: none;
+}
+.curtain-right::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12) 50%, transparent);
+}
+
+/* ── SEAM ─────────────────────────────────────────────── */
+.curtain-seam {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(255,255,255,0.06);
+  z-index: 6;
+  transform: translateX(-50%);
+}
+
+/* ── CORNERS ──────────────────────────────────────────── */
+.cp-corner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  z-index: 7;
+  opacity: 0;
+  animation: cpFadeIn 0.4s ease 0.1s forwards;
+}
+.cp-corner.tl { top: 22px;    left: 22px;    border-right: none; border-bottom: none; }
+.cp-corner.tr { top: 22px;    right: 22px;   border-left: none;  border-bottom: none; }
+.cp-corner.bl { bottom: 22px; left: 22px;    border-right: none; border-top: none;    }
+.cp-corner.br { bottom: 22px; right: 22px;   border-left: none;  border-top: none;    }
+
+@keyframes cpFadeIn { to { opacity: 1; } }
+
+/* ── CONTENT ──────────────────────────────────────────── */
+.curtain-content {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cc-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  margin: 0 0 2.5rem;
+  opacity: 0;
+  animation: cpFadeIn 0.4s ease 0.2s forwards;
+}
+
+.cc-line1 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 64px);
+  color: #ffffff;
+  letter-spacing: -2px;
+  line-height: 0.88;
+  text-align: center;
+  display: block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: ccSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+}
+
+.cc-line2 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 64px);
+  color: rgba(255,255,255,0.18);
+  letter-spacing: -2px;
+  line-height: 0.88;
+  text-align: center;
+  display: block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: ccSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.45s forwards;
+}
+
+.cc-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  margin: 1rem 0 0;
+  text-align: center;
+  opacity: 0;
+  animation: cpFadeIn 0.5s ease 0.8s forwards;
+}
+
+@keyframes ccSlideUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ── PROGRESS ─────────────────────────────────────────── */
+.cc-progress-wrap {
+  margin-top: 2.5rem;
+  width: 160px;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cc-progress-inner {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  border-radius: 1px;
+  position: relative;
+}
+
+.cc-progress-inner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -40px;
+  width: 40px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shimmer 1s ease infinite;
+}
+
+@keyframes shimmer { 0% { left: -40px; } 100% { left: 160px; } }
+
+.cc-counter {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 5px;
+}
