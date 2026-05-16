@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 
@@ -99,7 +100,7 @@ function App() {
 
   return (
     <div className="app-container">
-
+      <Analytics />
       {loading ? (
         <Preloader onComplete={handleLoadingComplete} />
       ) : pageState === 'preloading' ? (
